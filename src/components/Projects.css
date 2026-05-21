@@ -1,0 +1,327 @@
+.projects {
+  position: relative;
+}
+
+.projects-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.projects-subtitle {
+  color: var(--text-muted);
+  font-size: 1.1rem;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+  margin-bottom: 80px;
+}
+
+.project-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  transition: all var(--transition-base);
+  position: relative;
+}
+
+/* Cards without images get a gradient top accent */
+.project-card.no-image {
+  border-top: 3px solid transparent;
+  background-image: linear-gradient(var(--surface), var(--surface)), var(--gradient-1);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+}
+
+.project-card.no-image.academic {
+  background-image: linear-gradient(var(--surface), var(--surface)), linear-gradient(135deg, #10b981 0%, #059669 100%);
+}
+
+.project-card.featured:hover {
+  box-shadow: 0 25px 60px rgba(99, 102, 241, 0.15);
+  border-color: var(--accent);
+}
+
+.project-card.academic.featured:hover {
+  box-shadow: 0 25px 60px rgba(16, 185, 129, 0.15);
+  border-color: #10b981;
+}
+
+.project-visual {
+  position: relative;
+  height: 200px;
+  overflow: hidden;
+}
+
+.project-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-slow);
+}
+
+.project-card:hover .project-image {
+  transform: scale(1.05);
+}
+
+.project-gradient {
+  width: 100%;
+  height: 100%;
+  background: var(--gradient-1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.project-card.academic .project-gradient {
+  background: linear-gradient(135deg, #10b981 0%, #059669 50%, #047857 100%);
+}
+
+/* Badge - now inline in header */
+.project-badge {
+  padding: 6px 12px;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: white;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.project-icon {
+  font-size: 4rem;
+  color: white;
+  opacity: 0.5;
+}
+
+.project-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 50%, var(--bg-primary) 100%);
+}
+
+.project-content {
+  padding: 28px;
+}
+
+/* Project header with badge and icons */
+.project-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.project-tech-icons {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex: 1;
+}
+
+.project-link-icon {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-sm);
+  font-size: 1.1rem;
+  color: white;
+  margin-left: auto;
+  transition: all var(--transition-fast);
+  text-decoration: none;
+}
+
+.project-link-icon:hover {
+  background: var(--accent-light);
+  transform: translateY(-2px);
+}
+
+.tech-icon {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 1.2rem;
+  color: var(--accent);
+}
+
+.project-card.academic .tech-icon {
+  color: #10b981;
+}
+
+.project-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.project-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+.project-period {
+  font-size: 0.85rem;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.project-assoc {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.project-description {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+.project-stats {
+  display: flex;
+  gap: 24px;
+  padding: 20px;
+  margin: 0 -28px 20px;
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.project-stats .stat {
+  display: flex;
+  flex-direction: column;
+}
+
+.project-stats .stat-value {
+  font-size: 1.3rem;
+  font-weight: 700;
+  background: var(--gradient-1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.project-stats .stat-key {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-transform: capitalize;
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag {
+  padding: 6px 12px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.other-projects-title {
+  text-align: center;
+  font-size: 1.5rem;
+  margin-bottom: 40px;
+  color: var(--text-secondary);
+}
+
+.other-projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.project-card.small {
+  padding: 28px;
+}
+
+.small-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+
+.folder-icon {
+  font-size: 2.5rem;
+  color: var(--accent);
+}
+
+.project-links {
+  display: flex;
+  gap: 8px;
+}
+
+.tech-icon-small {
+  font-size: 1.3rem;
+  color: var(--text-muted);
+}
+
+.project-title-small {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.project-description-small {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.project-tags-small {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag-small {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+@media (max-width: 900px) {
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .other-projects-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .project-content {
+    padding: 20px;
+  }
+
+  .project-stats {
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 16px;
+    margin: 0 -20px 16px;
+  }
+}
